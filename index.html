@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manifest Lua Generator – Download Manifest Lua ZIP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate and download a ready-to-use Manifest Lua ZIP instantly by entering a Steam Game ID. Fast, secure, and free.">
+  <link rel="canonical" href="https://manifestluagenerator.org/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Manifest Lua Generator – Download Manifest Lua ZIP">
+  <meta property="og:description" content="Generate and download a ready-to-use Manifest Lua ZIP instantly by entering a Steam Game ID. Fast, secure, and free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://manifestluagenerator.org/">
+  <meta property="og:image" content="https://manifestluagenerator.org/images/logo1.png">
+  <meta property="og:site_name" content="Manifest Lua Generator">
+  
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="32x32">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #1a1d29;
+      --bg-secondary: #242938;
+      --bg-accent: #2d3142;
+      --text-primary: #ffffff;
+      --text-secondary: #b8bcc8;
+      --brand: #6366f1;
+      --brand-light: #818cf8;
+      --border: #374151;
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Compact Navbar */
+    .navbar {
+      background: rgba(26, 29, 41, 0.95) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    
+    .navbar-brand {
+      color: var(--brand) !important;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    
+    .navbar-nav .nav-link {
+      color: var(--text-secondary) !important;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px !important;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    
+    .navbar-nav .nav-link:hover {
+      color: var(--brand) !important;
+      background: rgba(99, 102, 241, 0.1);
+    }
+    
+    /* Compact Hero */
+    .hero {
+      padding: 80px 0 40px;
+    }
+    
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    
+    .hero .lead {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    
+    /* Compact Cards */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--shadow);
+    }
+    
+    .card-body {
+      padding: 24px;
+    }
+    
+    /* Compact Sections */
+    section {
+      padding: 40px 0;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+    
+    /* Modern Buttons */
+    .btn {
+      border-radius: 8px;
+      font-weight: 600;
+      padding: 12px 24px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    
+    .btn-brand {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+    
+    .btn-brand:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+      color: white;
+    }
+    
+    .btn-outline-light {
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      background: transparent;
+    }
+    
+    .btn-outline-light:hover {
+      background: var(--bg-accent);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    
+    /* Compact Form */
+    .form-control {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+    
+    .form-control:focus {
+      background: var(--bg-accent);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      color: var(--text-primary);
+    }
+    
+    .form-control::placeholder {
+      color: var(--text-secondary);
+    }
+    
+    /* Compact Badge */
+    .badge-soft {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--brand);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    /* Compact Accordion */
+    .accordion-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .accordion-button {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: none;
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .accordion-button:not(.collapsed) {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--brand);
+    }
+    
+    .accordion-button:focus {
+      box-shadow: none;
+    }
+    
+    .accordion-body {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    
+    /* Compact Footer */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+    
+    .footer a:hover {
+      color: var(--brand);
+    }
+    
+    /* Utilities */
+    .text-muted {
+      color: var(--text-secondary) !important;
+    }
+    
+    .link {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .link:hover {
+      color: var(--brand-light);
+    }
+    
+    /* Responsive - Tablet Optimized */
+    @media (max-width: 1024px) {
+      .container {
+        max-width: 100%;
+        padding: 0 24px;
+      }
+      
+      .hero {
+        padding: 60px 0 30px;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      section {
+        padding: 32px 0;
+      }
+      
+      .card-body {
+        padding: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      
+      .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+    }
+  </style>
+  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BKYXZ5X1VX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BKYXZ5X1VX');
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="https://manifestluagenerator.org/">Manifest Lua Generator</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <i class="bi bi-list fs-3 text-white"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#download">Generate</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="privacy.html">Privacy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-soft mb-3"><i class="bi bi-bolt"></i> Instant Generation</span>
+          <h1 class="mb-3">Manifest Lua Generator</h1>
+          <p class="lead">Generate and download ready-to-use Manifest Lua ZIP files instantly. Just enter a Steam Game ID and get your files in seconds.</p>
+          
+          <div class="d-flex gap-3 flex-wrap">
+            <a class="btn btn-brand" href="#download"><i class="bi bi-download me-2"></i>Generate Now</a>
+            <a class="btn btn-outline-light" href="#faq">Learn More</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-body text-center">
+              <img src="images/logo1.png" alt="Lua Generator" class="img-fluid mb-3" style="max-height: 120px;">
+              <h3 class="fs-5 mb-2">Fast & Secure</h3>
+              <p class="text-muted mb-0">Professional manifest generation for developers and power users.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Download Section -->
+  <section id="download">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="section-title text-center">Generate Manifest Files</h2>
+              <p class="text-center text-muted mb-4">Enter a Steam Game ID to instantly generate and download your manifest ZIP file.</p>
+
+              <form id="download-form" novalidate>
+                <div class="row g-3 align-items-end">
+                  <div class="col-md-8">
+                    <label for="gameId" class="form-label">Game ID <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="gameId" name="gameId" placeholder="e.g. 730" required pattern="[A-Za-z0-9_-]+">
+                  </div>
+                  <div class="col-md-4">
+                    <button type="submit" class="btn btn-brand w-100">
+                      <i class="bi bi-cloud-arrow-down me-2"></i>Generate ZIP
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="mt-3 text-center">
+                <small class="text-muted">
+                  Need help finding Game IDs? Visit <a href="https://steamdb.info/" class="link" target="_blank">SteamDB.info</a>
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title text-center mb-4">Frequently Asked Questions</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion" id="faqAcc">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  How do I find a Game ID?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+                <div class="accordion-body">
+                  Visit <a href="https://steamdb.info/" class="link" target="_blank">SteamDB.info</a>, search for your game by name, and the Game ID will be displayed in the results.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  Is my data stored?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">
+                  No, we don't store the Game IDs you enter. Files are generated on-demand and served directly to you.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  What if the download fails?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">
+                  Try using a different browser or check your internet connection. If issues persist, contact our support team.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
+        <div class="text-center text-lg-start">
+          <div class="text-muted small">© <span id="year"></span> ManifestLuaGenerator.org</div>
+          <div class="text-muted small mt-1">
+            Criado Por <span class="text-white">Hari Development</span> | 
+            <a href="https://discord.gg/UwbQbftFVe" class="link" target="_blank" rel="noopener">
+              <i class="bi bi-discord me-1"></i>Discord
+            </a>
+          </div>
+        </div>
+        <div class="small">
+          <a href="#home" class="me-3">Home</a>
+          <a href="#faq" class="me-3">FAQ</a>
+          <a href="privacy.html" class="me-3">Privacy</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const BASE = "https://pub-5b6d3b7c03fd4ac1afb5bd3017850e20.r2.dev";
+      const SPECIAL_REDIRECTS = {
+        "4164420": "https://rockygamesinfo.com/top-lua-manifest-files/#my-winter-car",
+        "3240220": "https://rockygamesinfo.com/top-lua-manifest-files/#gta-v-enhanced",
+        "1551360": "https://rockygamesinfo.com/top-lua-manifest-files/#forza-horizon-5",
+      };
+
+      const form = document.getElementById("download-form");
+      const input = document.getElementById("gameId");
+      const year = document.getElementById("year");
+
+      year.textContent = new Date().getFullYear();
+
+      function buildZipUrl(id) {
+        return BASE + "/" + encodeURIComponent(id) + ".zip";
+      }
+
+      function getDestinationUrl(idRaw) {
+        const id = (idRaw || "").trim();
+        if (!id) return "";
+        if (Object.prototype.hasOwnProperty.call(SPECIAL_REDIRECTS, id)) {
+          return SPECIAL_REDIRECTS[id];
+        }
+        return buildZipUrl(id);
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!input.checkValidity()) {
+          input.classList.add("is-invalid");
+          return;
+        } else {
+          input.classList.remove("is-invalid");
+        }
+
+        const id = input.value.trim();
+        if (!id) return;
+
+        const url = getDestinationUrl(id);
+
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "download_zip", {
+            game_id: id,
+            destination_url: url,
+            destination_type: SPECIAL_REDIRECTS[id] ? "article_anchor" : "zip_download"
+          });
+        }
+
+        window.location.href = url;
+      });
+    })();
+  </script>
+
+</body>
+</html>
